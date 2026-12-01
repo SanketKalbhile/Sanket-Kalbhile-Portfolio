@@ -13,9 +13,38 @@
 
 .links a[aria-current="page"]{color:var(--cyan);font-weight:800}
 .page-content{min-height:65vh}
+
+
+/* Premium polish: accessible motion, depth, focus and responsive details */
+:root{scroll-padding-top:84px}
+::selection{background:#54d7ff55;color:var(--text)}
+body{background-attachment:fixed}
+.nav{box-shadow:0 8px 30px #0002}
+.brand{font-size:15px;white-space:nowrap;transition:color .25s,letter-spacing .25s}
+.brand:hover{color:var(--cyan);letter-spacing:.07em}
+.links a{position:relative;transition:color .2s,transform .2s}
+.links a:hover{transform:translateY(-2px)}
+.links a:after{content:"";position:absolute;left:0;right:100%;bottom:-9px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:right .25s}
+.links a:hover:after,.links a[aria-current=page]:after{right:0}
+.btn,.iconbtn,.menu,.card,.skill,.chip{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.btn:hover{transform:translateY(-3px);border-color:#6ddfff;box-shadow:0 12px 32px #3b9dff22}
+.btn.primary:hover{box-shadow:0 14px 38px #5b9dff55}
+.card:hover{transform:translateY(-6px);border-color:#5a8ec5;box-shadow:0 22px 55px #0005}
+.skill:hover,.chip:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 24px #39bfff18}
+.iconbtn:hover,.menu:hover{border-color:var(--cyan);transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.portrait{transition:transform .5s ease,box-shadow .5s ease}
+.portrait:hover{transform:translateY(-5px) rotateY(-2deg);box-shadow:0 35px 100px #000c,0 0 65px #7c5cff77}
+.sectionhead h2{ text-wrap:balance }
+.page-content{overflow:clip}
+.scroll-progress{position:fixed;z-index:50;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 14px #54d7ff88}
+@media(max-width:850px){.navin{height:66px}.links.open{top:66px;box-shadow:0 18px 32px #0007}.links a:after{display:none}}
+@media(hover:none){.card:hover,.btn:hover,.skill:hover,.chip:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
 </style></head><body>
 <header class="nav"><div class="wrap navin">
-<a class="brand" href="index.html">SANKET<b>.</b>DEV</a>
+<a class="brand" href="index.html">SANKET KALBHILE</a>
 <nav class="links" id="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="journey.html">Journey</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="resume.html">Resume</a><a href="contact.html" aria-current="page">Contact</a></nav>
 <div class="actions"><button class="iconbtn" id="theme" aria-label="Toggle theme">◐</button><button class="menu" id="menu">Menu</button></div>
 </div></header>
@@ -28,4 +57,8 @@ document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
 document.querySelectorAll('.card,.sectionhead,.contactbox').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
 let light=false;document.getElementById('theme').addEventListener('click',()=>{light=!light;document.documentElement.style.setProperty('--bg',light?'#eef3fb':'#080b16');document.documentElement.style.setProperty('--text',light?'#111b30':'#eef3ff');document.documentElement.style.setProperty('--muted',light?'#52627c':'#9ba9c4');document.body.style.background=light?'#eef3fb':'radial-gradient(ellipse at 75% 5%,#25205a66,transparent 32%),radial-gradient(ellipse at 5% 35%,#073e5550,transparent 28%),var(--bg)';});
-</script></body></html>
+</script><div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<script>
+(()=>{const bar=document.getElementById('scrollProgress');if(!bar)return;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?(scrollY/max)*100:0)+'%'};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update()})();
+</script>
+</body></html>
